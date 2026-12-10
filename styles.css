@@ -25,7 +25,8 @@ html,
 body {
     margin: 0;
     padding: 0;
-    height: 100%;
+    height: auto;
+    min-height: 100%;
     background: var(--page);
     color: var(--ink);
     font-family: var(--font);
@@ -34,10 +35,11 @@ body {
 }
 
 body {
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-    overflow: hidden;
+    display: block;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 /* ---- top bar ---- */
@@ -76,9 +78,8 @@ body {
 
 /* ---- app + views ---- */
 .app {
-    flex: 1;
-    min-height: 0;
     position: relative;
+    min-height: 0;
 }
 
 .view {
@@ -99,14 +100,14 @@ body {
     border-radius: 18px;
     overflow: hidden;
     background: #151a20;
-    touch-action: none;
+    touch-action: pan-y;
 }
 
 #office {
     display: block;
     width: 100%;
     height: 100%;
-    touch-action: none;
+    touch-action: pan-y;
     cursor: grab;
 }
 
@@ -1095,3 +1096,16 @@ body {
     height: 32px;
     padding: 0 10px;
 }
+
+
+.member .role { font-size: 10px; color: #7fd6a4; font-weight: 600; }
+.member .doing {
+    display: block;
+    font-size: 9.5px;
+    color: #8b9a93;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-top: 1px;
+}
+.member .who { font-size: 13.5px; }
