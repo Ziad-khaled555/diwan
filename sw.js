@@ -1,6 +1,6 @@
 // ديوان app shell: keeps the page opening even with no network.
-const CACHE = 'diwan-v4';
-const SHELL = ['./', 'index.html', 'styles.css', 'app.js?v=4', 'manifest.webmanifest', 'icons/icon.svg'];
+const CACHE = 'diwan-v6';
+const SHELL = ['./', 'index.html', 'styles.css', 'app.js?v=6', 'manifest.webmanifest', 'icons/icon.svg'];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
@@ -36,6 +36,20 @@ self.addEventListener('fetch', (event) => {
                     return response;
                 })
                 .catch(() => caches.match('index.html').then((hit) => hit || caches.match('./'))),
+        );
+        return;
+    }
+
+    // scripts and styles: network first, so a new version lands as soon as it is online
+    if (request.destination === 'script' || request.destination === 'style' || url.pathname.endsWith('.js') || url.pathname.endsWith('.css')) {
+        event.respondWith(
+            fetch(request)
+                .then((response) => {
+                    const copy = response.clone();
+                    caches.open(CACHE).then((cache) => cache.put(request, copy));
+                    return response;
+                })
+                .catch(() => caches.match(request)),
         );
         return;
     }
