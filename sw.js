@@ -1,5 +1,5 @@
 // ديوان app shell: keeps the page opening even with no network.
-const CACHE = 'diwan-v7';
+const CACHE = 'diwan-v8';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js?v=7', 'manifest.webmanifest', 'icons/icon.svg'];
 
 self.addEventListener('install', (event) => {
