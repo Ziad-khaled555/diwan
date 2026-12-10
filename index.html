@@ -21,84 +21,98 @@
             <div class="brand">
                 <h1>ديوان</h1>
                 <span class="tag">مكتب إيجنتس</span>
-                <span class="ver" id="ver">v12</span>
+                <span class="ver" id="ver">v14</span>
             </div>
             <button id="install" class="btn small" type="button" hidden>ثبّت على الشاشة</button>
         </header>
 
         <main class="app">
-            <section class="view" id="view-office">
-                <div class="stage">
+            <div class="page">
+                <section class="stage">
                     <canvas id="office" aria-label="مكتب ثلاثي الأبعاد فيه الإيجنتس على مكاتبهم وفي الركنة" role="img"></canvas>
                     <div class="live"><span class="dot" id="live-dot"></span><span id="live-text">المكتب هادي</span></div>
                     <button id="night" class="btn small night" type="button">ليل 🌙</button>
                     <p class="hint">اسحب تلف المكتب · دوس على أي إيجنت</p>
-                </div>
-                <nav class="chips" id="chips" aria-label="الإيجنتس"></nav>
-            </section>
-
-            <section class="view" id="view-chat">
-                <div class="chat-head" aria-label="اختار مين تكلمه">
-                    <div class="targets" id="target"></div>
-                    <span id="waiting" class="waiting" hidden></span>
-                </div>
-                <div class="thread" id="thread" aria-live="polite"></div>
-                <div class="composer">
-                    <input id="task" class="input" type="text" autocomplete="off" placeholder="اكتب للكل، أو @اسم لواحد معين…" />
-                    <button id="send" class="btn primary" type="button">ابعت</button>
-                </div>
-                <div class="chips quick" id="quick"></div>
-                <p class="status" id="status"></p>
-            </section>
-
-            <section class="view" id="view-manager">
-                <div class="mgr-head">
-                    <h2>مكتب المدير</h2>
-                    <span id="log-count" class="mgr-count">لسه مفيش شغل متسجل</span>
-                </div>
-                <p class="mgr-lead">
-                    السجل ده بيكتبه المكتب نفسه: كل طلب، مين نفّذه، على أنهي موديل، والنتيجة اللي رجعت فعلاً. دوس «انسخ التقرير» والصقه في
-                    الشات مع المنسّق، وهو يبقى عارف اللي حصل بالظبط من غير تخمين.
-                </p>
-                <div class="mgr-row">
-                    <button id="copy-report" class="btn primary" type="button">انسخ التقرير</button>
-                    <button id="clear-log" class="btn ghost" type="button">امسح</button>
-                </div>
-                <ul id="log-list" class="log-list"></ul>
-            </section>
-
-            <section class="view" id="view-keys">
-                <div class="keys-head">
-                    <h2>المفاتيح (اختياري)</h2>
-                    <p>ديوان شغال من غير أي مفتاح. لو حبيت جودة أعلى، حط مفتاح مجاني من اللي تحت، وهيتحفظ في المتصفح ده بس.</p>
-                </div>
-                <div id="keys-body"></div>
-                <section class="block">
-                    <h2>مين بيشتغل على إيه</h2>
-                    <dl class="model-table" id="model-table"></dl>
-                    <p class="fine">
-                        أول ما تحط مفتاح، الصفحة بتسأل المزوّد بنفسها على الموديلات المجانية المتاحة على مفتاحك وتبدأ بيها، ولو واحد وقع
-                        بتروح على اللي بعده.
-                    </p>
                 </section>
-                <section class="block">
-                    <h2>قبل ما تبدأ</h2>
-                    <ul class="bullets">
-                        <li>كل الإيجنتس بترد من غير أي مفتاح. المفاتيح بتزود الجودة بس.</li>
-                        <li>الموديلات مجانية بحدود. لو عدّيت الحد، رسالة الشركة بتظهر زي ما هي.</li>
-                        <li>الثبّت: من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية»، وهيفتح لوحده من غير شريط المتصفح.</li>
-                    </ul>
-                </section>
-            </section>
+
+                <div class="dash">
+                    <section class="panel">
+                        <div class="panel-head">
+                            <h3>الفريق</h3>
+                            <span class="panel-pill" id="team-count">7</span>
+                        </div>
+                        <div class="team" id="team"></div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-head">
+                            <h3>اللي بيحصل دلوقتي</h3>
+                            <span class="panel-live"><span class="dot"></span>مباشر</span>
+                        </div>
+                        <ul class="feed" id="feed"></ul>
+                    </section>
+
+                    <section class="panel" id="chat-panel">
+                        <div class="panel-head">
+                            <h3>الشات</h3>
+                            <span id="waiting" class="waiting" hidden></span>
+                        </div>
+                        <div class="targets" id="target" aria-label="اختار مين تكلمه"></div>
+                        <div class="thread" id="thread" aria-live="polite"></div>
+                        <div class="composer">
+                            <input id="task" class="input" type="text" autocomplete="off" placeholder="اكتب مهمة أو كلام عادي…" />
+                            <button id="send" class="btn primary" type="button">ابعت المهمة</button>
+                        </div>
+                        <div class="chips quick" id="quick"></div>
+                        <p class="status" id="status"></p>
+                    </section>
+
+                    <details class="panel fold" id="fold-manager">
+                        <summary>سجل المدير</summary>
+                        <div class="mgr-head">
+                            <h2>مكتب المدير</h2>
+                            <span id="log-count" class="mgr-count">لسه مفيش شغل متسجل</span>
+                        </div>
+                        <p class="mgr-lead">
+                            السجل ده بيكتبه المكتب نفسه: كل طلب، مين نفّذه، على أنهي موديل، والنتيجة اللي رجعت فعلاً. دوس «انسخ التقرير» والصقه في
+                            الشات مع المنسّق، وهو يبقى عارف اللي حصل بالظبط من غير تخمين.
+                        </p>
+                        <div class="mgr-row">
+                            <button id="copy-report" class="btn primary" type="button">انسخ التقرير</button>
+                            <button id="clear-log" class="btn ghost" type="button">امسح</button>
+                        </div>
+                        <ul id="log-list" class="log-list"></ul>
+                    </details>
+
+                    <details class="panel fold" id="fold-keys">
+                        <summary>المفاتيح (اختياري)</summary>
+                        <div class="keys-head">
+                            <h2>المفاتيح (اختياري)</h2>
+                            <p>ديوان شغال من غير أي مفتاح. لو حبيت جودة أعلى، حط مفتاح مجاني من اللي تحت، وهيتحفظ في المتصفح ده بس.</p>
+                        </div>
+                        <div id="keys-body"></div>
+                        <section class="block">
+                            <h2>مين بيشتغل على إيه</h2>
+                            <dl class="model-table" id="model-table"></dl>
+                            <p class="fine">
+                                أول ما تحط مفتاح، الصفحة بتسأل المزوّد بنفسه على الموديلات المجانية المتاحة على مفتاحك وتبدأ بيها، ولو واحد وقع
+                                بتروح على اللي بعده.
+                            </p>
+                        </section>
+                        <section class="block">
+                            <h2>قبل ما تبدأ</h2>
+                            <ul class="bullets">
+                                <li>كل الإيجنتس بترد من غير أي مفتاح. المفاتيح بتزود الجودة بس.</li>
+                                <li>الموديلات مجانية بحدود. لو عدّيت الحد، رسالة الشركة بتظهر زي ما هي.</li>
+                                <li>الثبّت: من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية»، وهيفتح لوحده من غير شريط المتصفح.</li>
+                            </ul>
+                        </section>
+                    </details>
+                </div>
+            </div>
         </main>
 
-        <nav class="tabbar" aria-label="أقسام ديوان">
-            <button class="tab" data-go="office" type="button"><span class="tab-ico">▣</span>المكتب</button>
-            <button class="tab" data-go="chat" type="button"><span class="tab-ico">✎</span>الشات</button>
-            <button class="tab" data-go="manager" type="button"><span class="tab-ico">☰</span>المدير</button>
-            <button class="tab" data-go="keys" type="button"><span class="tab-ico">⚙</span>المفاتيح</button>
-        </nav>
 
-        <script type="module" src="app.js?v=12"></script>
+        <script type="module" src="app.js?v=14"></script>
     </body>
 </html>
