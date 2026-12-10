@@ -30,6 +30,7 @@
                 <div class="stage">
                     <canvas id="office" aria-label="مكتب ثلاثي الأبعاد فيه الإيجنتس على مكاتبهم وفي الركنة" role="img"></canvas>
                     <div class="live"><span class="dot" id="live-dot"></span><span id="live-text">المكتب هادي</span></div>
+                    <button id="night" class="btn small night" type="button">ليل 🌙</button>
                     <p class="hint">اسحب تلف المكتب · دوس على أي إيجنت</p>
                 </div>
                 <nav class="chips" id="chips" aria-label="الإيجنتس"></nav>
@@ -38,6 +39,7 @@
             <section class="view" id="view-chat">
                 <div class="chat-head" aria-label="اختار مين تكلمه">
                     <div class="targets" id="target"></div>
+                    <span id="waiting" class="waiting" hidden></span>
                 </div>
                 <div class="thread" id="thread" aria-live="polite"></div>
                 <div class="composer">
