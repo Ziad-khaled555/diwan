@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>ديوان — مكتب إيجنتس شغال لايف</title>
+        <meta
+            name="description"
+            content="مكتب 3D فيه إيجنتس قاعدين على مكاتبهم، كل واحد على موديل مجاني مختلف. اكلم أي واحد لوحده أو كلمهم كلهم، وشوفهم بيشتغلوا قدامك."
+        />
+        <meta property="og:title" content="ديوان — مكتب إيجنتس شغال لايف" />
+        <meta property="og:description" content="أربع إيجنتس على مكاتبهم، كل واحد على موديل مجاني مختلف، في مكتب 3D بيفتح من المتصفح." />
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2326221E'/%3E%3Crect x='8' y='9' width='16' height='10' rx='2' fill='%23EFE7DC'/%3E%3Crect x='11' y='21' width='10' height='3' rx='1.5' fill='%2334D399'/%3E%3C/svg%3E"
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <main class="page">
+            <header class="head">
+                <h1>ديوان</h1>
+                <p class="fact">أربع إيجنتس، أربع موديلات مجانية</p>
+                <p class="intro">
+                    مكتب 3D في المتصفح. اللي شغال قاعد على مكتبه، واللي فاضي بيروح يقعد في الركنة ويشرب قهوة. اكلم واحد بالاسم، أو كلمهم كلهم
+                    في شات واحد.
+                </p>
+            </header>
+
+            <section class="stage">
+                <canvas id="office" aria-label="مكتب ثلاثي الأبعاد فيه الإيجنتس على مكاتبهم وفي الركنة" role="img"></canvas>
+                <div class="live"><span class="dot" id="live-dot"></span><span id="live-text">المكتب هادي</span></div>
+                <p class="hint">اسحب بصباعك تلف المكتب، ودوس على أي إيجنت تختاره.</p>
+            </section>
+
+            <nav class="chips" id="chips" aria-label="الإيجنتس"></nav>
+
+            <section class="chat">
+                <div class="chat-head">
+                    <h2>الشات</h2>
+                    <div class="targets" id="target"></div>
+                </div>
+                <div class="thread" id="thread" aria-live="polite"></div>
+                <div class="field">
+                    <input id="task" class="input" type="text" autocomplete="off" placeholder="اكتب للكل، أو @اسم لواحد معين…" />
+                    <button id="send" class="btn primary" type="button">ابعت</button>
+                </div>
+                <div class="chips quick" id="quick"></div>
+                <p class="status" id="status"></p>
+            </section>
+
+            <details class="keys" id="keys">
+                <summary id="keys-summary">المفاتيح</summary>
+                <div id="keys-body"></div>
+            </details>
+
+            <section class="block">
+                <h2>مين بيشتغل على إيه</h2>
+                <dl class="model-table" id="model-table"></dl>
+                <p class="fine">
+                    الأسماء اللي فوق هي اللي المزوّد بيرجّعها فعلاً في الرد، مش اسم مكتوب بالإيد. لو موديل اتحول أو اتشال، الإيجنت بيجرب اللي بعده
+                    في القائمة ويوريك اللي اشتغل.
+                </p>
+            </section>
+
+            <section class="block">
+                <h2>قبل ما تبدأ</h2>
+                <ul class="bullets">
+                    <li>مفيش مفتاح مكتوب في الصفحة ولا في الريبو. المفاتيح بتتحفظ في متصفحك انت بس.</li>
+                    <li>الموديلات مجانية بحدود. لو عدّيت الحد، الرسالة اللي بترجع من الشركة بتظهر زي ما هي.</li>
+                    <li>«منفّذ» بيشتغل من غير أي مفتاح، فالمكتب بيفضل شغال حتى لو مفاتيحك خلصت.</li>
+                    <li>الأسعار والحدود دي من صفحات الشركات نفسها يوم ١٠ ديسمبر ٢٠٢٦.</li>
+                </ul>
+            </section>
+
+            <footer class="foot">ديوان مشروع شخصي لزياد. الصفحة ساكنة على GitHub Pages، ومفيش سيرفر بيعدي عليه أي مفتاح.</footer>
+        </main>
+        <script type="module" src="app.js"></script>
+    </body>
+</html>
