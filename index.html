@@ -21,13 +21,48 @@
             <div class="brand">
                 <h1>ديوان</h1>
                 <span class="tag">مكتب إيجنتس</span>
-                <span class="ver" id="ver">v16</span>
+                <span class="ver" id="ver">v17</span>
             </div>
             <button id="install" class="btn small" type="button" hidden>ثبّت على الشاشة</button>
         </header>
 
         <main class="app">
             <div class="page">
+                <section class="hq">
+                    <div class="hq-top">
+                        <div class="hq-stat">
+                            <b id="hq-tasks">0</b>
+                            <span>مهمة في السجل</span>
+                        </div>
+                        <div class="hq-stat">
+                            <b id="hq-today">0</b>
+                            <span>مهمة النهاردة</span>
+                        </div>
+                        <div class="hq-stat">
+                            <b id="hq-ok">—</b>
+                            <span>نسبة النجاح</span>
+                        </div>
+                    </div>
+
+                    <div class="hq-row">
+                        <div class="hq-card">
+                            <div class="hq-card-head">مكتب المدير</div>
+                            <div class="mgr-line" id="hq-mgr-line">المكتب هادي</div>
+                            <div class="mgr-note">المدير بيتابع المكاتب السبعة، والسجل تحت بيتكتب لوحده من الشغل الحقيقي.</div>
+                        </div>
+                        <div class="hq-card">
+                            <div class="hq-card-head">قاعة الاجتماعات</div>
+                            <div class="meet-body" id="hq-meet">مفيش اجتماع دلوقتي</div>
+                        </div>
+                    </div>
+
+                    <div class="hq-section-head">المكاتب</div>
+                    <div class="desks" id="hq-desks"></div>
+
+                    <div class="hq-section-head">في الشركة</div>
+                    <ul class="activity" id="hq-activity"></ul>
+                </section>
+
                 <section class="stage">
                     <canvas id="office" aria-label="مكتب ثلاثي الأبعاد فيه الإيجنتس على مكاتبهم وفي الركنة" role="img"></canvas>
                     <div class="live"><span class="dot" id="live-dot"></span><span id="live-text">المكتب هادي</span></div>
@@ -48,13 +83,7 @@
                         <div class="team" id="team"></div>
                     </section>
 
-                    <section class="panel">
-                        <div class="panel-head">
-                            <h3>اللي بيحصل دلوقتي</h3>
-                            <span class="panel-live"><span class="dot"></span>مباشر</span>
-                        </div>
-                        <ul class="feed" id="feed"></ul>
-                    </section>
+
 
                     <section class="panel" id="chat-panel">
                         <div class="panel-head">
@@ -117,6 +146,6 @@
         </main>
 
 
-        <script type="module" src="app.js?v=16"></script>
+        <script type="module" src="app.js?v=17"></script>
     </body>
 </html>
