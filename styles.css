@@ -1109,3 +1109,287 @@ body {
     margin-top: 1px;
 }
 .member .who { font-size: 13.5px; }
+
+/* ---- company HQ overview ---- */
+
+.hq {
+    display: grid;
+    gap: 12px;
+}
+
+.hq-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    background: linear-gradient(160deg, #1b2229, #141a1f);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+}
+
+.hq-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hq-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.hq-sub {
+    font-size: 11px;
+    color: var(--ink-3);
+}
+
+.hq-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 78px;
+    padding: 6px 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+}
+
+.hq-stat b {
+    font-size: 20px;
+    line-height: 1.1;
+    color: var(--accent);
+}
+
+.hq-stat span {
+    font-size: 10px;
+    color: var(--ink-3);
+}
+
+.hq-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.hq-card {
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+}
+
+.hq-card-head {
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+}
+
+.mgr-figures {
+    display: flex;
+    gap: 14px;
+}
+
+.mgr-figures > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.mgr-figures b {
+    font-size: 17px;
+    line-height: 1.2;
+}
+
+.mgr-figures span {
+    font-size: 10px;
+    color: var(--ink-3);
+}
+
+.mgr-line,
+.meet-body {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.5;
+}
+
+.meet-body.live {
+    color: var(--accent);
+}
+
+.hq-section-head {
+    font-size: 12px;
+    color: var(--ink-3);
+    padding: 2px 2px 0;
+}
+
+.desks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.desk-card {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    padding: 12px 6px 10px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.desk-card:active {
+    background: var(--surface-2);
+}
+
+.desk-card.working {
+    border-color: rgba(74, 222, 128, 0.45);
+}
+
+.desk-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0b1013;
+}
+
+.desk-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.desk-role {
+    font-size: 10px;
+    color: var(--ink-3);
+    line-height: 1.2;
+}
+
+.desk-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    font-size: 10px;
+    color: var(--ink-2);
+}
+
+.desk-state i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ink-3);
+}
+
+.desk-state.working {
+    background: rgba(74, 222, 128, 0.14);
+    color: var(--accent);
+}
+
+.desk-state.working i {
+    background: var(--accent);
+}
+
+.desk-state.error {
+    background: var(--danger-wash);
+    color: var(--danger);
+}
+
+.desk-state.error i {
+    background: var(--danger);
+}
+
+.activity {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.act {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 9px 12px;
+    font-size: 12px;
+    line-height: 1.55;
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+}
+
+.act:last-child {
+    border-bottom: 0;
+}
+
+.act time {
+    flex: none;
+    font-size: 10px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    min-width: 52px;
+}
+
+.act-text {
+    color: var(--ink-2);
+}
+
+.act-text b {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.act-empty {
+    padding: 14px 12px;
+    font-size: 12px;
+    color: var(--ink-3);
+    line-height: 1.6;
+}
+
+@media (min-width: 900px) {
+    .desks {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.hq-top {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+.hq-top .hq-stat {
+    padding: 10px 8px;
+    min-width: 0;
+    border-radius: 14px;
+}
+
+.mgr-note {
+    font-size: 11px;
+    color: var(--ink-3);
+    line-height: 1.55;
+}
